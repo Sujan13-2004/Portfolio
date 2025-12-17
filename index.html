@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sujan | Data Science Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0f172a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #020617, #0f172a);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    nav a {
+      margin-left: 1.2rem;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 5%;
+    }
+
+    h2 {
+      margin-bottom: 1.2rem;
+      font-size: 1.8rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #020617;
+      font-weight: 600;
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Social Buttons */
+    .social-buttons {
+      margin-top: 1.4rem;
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid rgba(56,189,248,0.4);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--accent);
+      color: #020617;
+      transform: translateY(-2px);
+    }
+
+    /* Profile Image */
+    .hero img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(56,189,248,0.15);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1.2fr 1fr;
+        text-align: left;
+        align-items: center;
+      }
+
+      .social-buttons {
+        justify-content: flex-start;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Cursor Bubble Effect */
+    .bubble {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: rgba(56,189,248,0.6);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: bubble 1s linear forwards;
+    }
+
+    @keyframes bubble {
+      to {
+        transform: scale(3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <strong>Sujan</strong>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div>
+    <h1>Data Science Enthusiast</h1>
+    <p class="tagline">MCA Student | Turning Data Into Insights</p>
+
+    <a href="#contact" class="btn">Contact Me</a>
+
+    <div class="social-buttons">
+      <a class="social-btn" href="https://github.com/Sujan13-2004" target="_blank">GitHub</a>
+      <a class="social-btn" href="https://www.linkedin.com/in/sujan-m-735103326" target="_blank">LinkedIn</a>
+
+      <!-- RESUME VIEW (NOT DOWNLOAD) -->
+      <a class="social-btn"
+         href="SUJAN-FlowCV-Resume-20250812.pdf"
+         target="_blank"
+         rel="noopener noreferrer">
+         Resume
+      </a>
+    </div>
+  </div>
+
+  <div style="text-align:center">
+    <img src="WhatsApp Image 2025-12-17 at 21.05.28_d743b574.jpg" alt="Sujan Profile Photo">
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    <p>
+      I am <strong>Sujan</strong>, an MCA student specializing in <strong>Data Science</strong>.
+      I am a motivated fresher with strong interest in data analysis, machine learning,
+      and AI-driven solutions. I enjoy solving problems using programming and databases.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <strong>Programming</strong>
+      <p>Python, C, PHP, JavaScript, HTML, CSS</p>
+    </div>
+    <div class="card">
+      <strong>Data Science Tools</strong>
+      <p>Pandas, NumPy, Data Analysis, Basic Machine Learning</p>
+    </div>
+    <div class="card">
+      <strong>Databases</strong>
+      <p>SQL, PL/SQL, MySQL</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="card">
+    <h3>To-Do List Application</h3>
+    <p>
+      Full-stack web application using HTML, CSS, JavaScript, PHP, and MySQL
+      with authentication, task management, and role-based access.
+    </p>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <p>MCA (Pursuing) – <strong></strong><br>Chanakya University</p>
+    <p>BCA – <strong>8.32 CGPA</strong><br>Bhandarkars' Arts & Science College</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    <p>Email: <a href="mailto:sujanmadivala25@gmail.com">sujanmadivala25@gmail.com</a></p>
+    <p>Phone: 7892176436</p>
+    <p>GitHub: <a href="https://github.com/Sujan13-2004" target="_blank">github</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/sujan-m-735103326" target="_blank">View Profile</a></p>
+  </div>
+</section>
+
+<footer>
+  © 2025 Sujan • Data Science Portfolio
+</footer>
+
+<script>
+  document.addEventListener('mousemove', function (e) {
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.style.left = e.clientX + 'px';
+    bubble.style.top = e.clientY + 'px';
+    document.body.appendChild(bubble);
+    setTimeout(() => bubble.remove(), 1000);
+  });
+</script>
+
+</body>
+</html>
